@@ -4,3 +4,9 @@
 allowBuilds:
   esbuild: true
   sharp: true
+
+# css-what and domutils advisories: svgo still asks for the vulnerable majors
+# (svg/svgo#2357). Drop both lines once it asks for the fixed ones.
+overrides:
+  'svgo>css-select': ^7.0.0
+  'svgo>css-what': ^8.1.0
