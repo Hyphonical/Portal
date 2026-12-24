@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Does this run have to build? Prints build=true or build=false (for $GITHUB_OUTPUT).
 #
-# Push and manual runs always build. The nightly run exists for the item
+# Push, manual and weekly runs always build. The nightly run exists for the item
 # catalogue and the gallery strip, and builds only when the live site is not made
 # from this commit, the current catalogue and the current gallery list: it compares
 # /items/build.txt of the live site with the commit and the two digests. It skips only on an
