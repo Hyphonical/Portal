@@ -11,7 +11,10 @@ on:
   # GitHub disables schedules in public repos after 60 days without activity;
   # the devlog commits keep it alive, and ItemKatalogStale catches it anyway.
   schedule:
-    - cron: '30 4 * * *'
+    - cron: '30 4 * * 0,2-6'
+    # Mondays it always builds, to pick up a new nginx:alpine. Told apart by the cron
+    # line, not by the weekday: GitHub starts these runs up to 20 hours late.
+    - cron: '30 4 * * 1'
   workflow_dispatch:
 # Triggers the workflow on every push to the 'main' branch, nightly, and by hand.
 
@@ -35,7 +38,7 @@ jobs:
       - name: 🔍 Anything to deploy?
         id: check
         env:
-          EVENT: ${{ github.event_name }}
+          EVENT: ${{ github.event.schedule == '30 4 * * 1' && 'weekly' || github.event_name }}
           SHA: ${{ github.sha }}
         run: scripts/build-needed.sh >> "$GITHUB_OUTPUT"
 
